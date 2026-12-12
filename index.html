@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltWave — Zamonaviy Mikrovalnovkalar Do'koni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-canvas" aria-hidden="true"></div>
+  <div class="bg-grid-texture" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="#home" class="brand" aria-label="VoltWave">
+        <span class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0" />
+            <path d="M13 4l-2 4h3l-2 4" />
+          </svg>
+        </span>
+        <span>VoltWave</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home" data-i18n="nav_home">Bosh sahifa</a></li>
+        <li><a href="#catalog" data-i18n="nav_catalog">Katalog</a></li>
+        <li><a href="#about">Biz haqimizda</a></li>
+        <li><a href="#reviews">Xaridorlar fikri</a></li>
+        <li><a href="#advantages" data-i18n="nav_advantages">Afzalliklar</a></li>
+        <li><a href="#contact" data-i18n="nav_contact">Aloqa</a></li>
+      </ul>
+
+      <div class="nav-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="globalSearch" type="search" placeholder="Model yoki brend qidirish..." data-i18n-placeholder="search_placeholder" />
+      </div>
+
+      <div class="nav-actions">
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="uz_lat">O'zbekcha</option>
+          <option value="uz_cyr">Ўзбекча</option>
+          <option value="en">English</option>
+          <option value="ru">Русский</option>
+        </select>
+
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle Theme">
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button id="authBtn" class="btn-auth" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span id="authBtnLabel" data-i18n="nav_login">Kirish</span>
+        </button>
+
+        <button id="cartOpenBtn" class="icon-btn" type="button" aria-label="Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span id="cartBadge" class="cart-badge">0</span>
+        </button>
+
+        <button id="burgerBtn" class="icon-btn burger-btn" type="button" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu">
+      <input id="mobileSearch" type="search" placeholder="Model yoki brend qidirish..." data-i18n-placeholder="search_placeholder" style="padding:10px 14px; border-radius:10px; border:1px solid var(--border-glass); background:var(--surface-subtle);" />
+      <a href="#home" data-i18n="nav_home">Bosh sahifa</a>
+      <a href="#catalog" data-i18n="nav_catalog">Katalog</a>
+      <a href="#about">Biz haqimizda</a>
+      <a href="#reviews">Xaridorlar fikri</a>
+      <a href="#advantages" data-i18n="nav_advantages">Afzalliklar</a>
+      <a href="#contact" data-i18n="nav_contact">Aloqa</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div>
+            <span class="hero-pill" data-i18n="hero_pill">2026 Premium Kolleksiya • 47 ta original model</span>
+            <h1 data-i18n="hero_title">Oshxonangiz uchun aqlli va tezkor mikrovalnovkalar</h1>
+            <p data-i18n="hero_subtitle">Solo, Gril, Konveksiya, Smart Inverter va o'rnatiladigan zamonaviy mikrovalnovkalar. Rasmiy kafolat va O'zbekiston bo'ylab tezkor yetkazib berish.</p>
+            <div class="hero-cta-row">
+              <a href="#catalog" class="btn-primary" data-i18n="hero_cta_catalog">Katalogni ko'rish</a>
+              <button id="heroQuickOrderBtn" class="btn-secondary" type="button" data-i18n="hero_cta_cart">Savatchani ochish</button>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-item">
+                <strong>47+</strong>
+                <span data-i18n="stat_models">Original modellar</span>
+              </div>
+              <div class="stat-item">
+                <strong>24 <span data-i18n="stat_months">oy</span></strong>
+                <span data-i18n="stat_warranty">Rasmiy kafolat</span>
+              </div>
+              <div class="stat-item">
+                <strong>1-24 <span data-i18n="stat_hours">soat</span></strong>
+                <span data-i18n="stat_delivery">Tezkor yetkazish</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-showcase">
+            <div class="showcase-tile">
+              <img src="images/microwave_44.jpg" alt="LG NeoChef Inverter" />
+              <div class="showcase-caption">LG NeoChef Inverter</div>
+            </div>
+            <div class="showcase-tile">
+              <img src="images/microwave_09.jpg" alt="Bosch Built-In" />
+              <div class="showcase-caption">Bosch Built-In Pro</div>
+            </div>
+            <div class="showcase-tile">
+              <img src="images/microwave_31.jpg" alt="Samsung Convection" />
+              <div class="showcase-caption">Samsung Convection</div>
+            </div>
+            <div class="showcase-tile">
+              <img src="images/microwave_13.jpg" alt="Gorenje Grill" />
+              <div class="showcase-caption">Gorenje Grill Edition</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog -->
+    <section id="catalog" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="catalog_title">Mikrovalnovkalar katalogi</h2>
+            <p id="catalogCountText">47 ta model mavjud</p>
+          </div>
+          <div class="sort-wrap">
+            <select id="sortSelect" class="sort-select" aria-label="Sort">
+              <option value="featured" data-i18n="sort_featured">Saralash: Tavsiya etilgan</option>
+              <option value="price_asc" data-i18n="sort_price_asc">Narx: Arzonidan qimmatiga</option>
+              <option value="price_desc" data-i18n="sort_price_desc">Narx: Qimmatidan arzoniga</option>
+              <option value="capacity_desc" data-i18n="sort_cap_desc">Hajmi: Kattasidan kichigiga</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div id="categoryFilters" class="category-pills">
+            <button class="cat-btn active" data-cat="all" type="button" data-i18n="cat_all">Barchasi (47)</button>
+            <button class="cat-btn" data-cat="solo" type="button" data-i18n="cat_solo">Solo</button>
+            <button class="cat-btn" data-cat="grill" type="button" data-i18n="cat_grill">Gril</button>
+            <button class="cat-btn" data-cat="convection" type="button" data-i18n="cat_convection">Konveksiya</button>
+            <button class="cat-btn" data-cat="inverter" type="button" data-i18n="cat_inverter">Inverter</button>
+            <button class="cat-btn" data-cat="builtin" type="button" data-i18n="cat_builtin">O'rnatiladigan</button>
+          </div>
+        </div>
+
+        <div id="productGrid" class="product-grid"></div>
+      </div>
+    </section>
+
+
+    <!-- About Us: extended editorial section (~3,000 Uzbek words) -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">VOLT WAVE / BIZ HAQIMIZDA</span>
+            <h2>Biz haqimizda</h2>
+            <p>VoltWave — mikroto‘lqinli pech tanlash va buyurtma berishni qulaylashtiruvchi savdo platformasi.</p>
+          </div>
+        </div>
+        <div class="about-intro">
+          <div class="about-intro-mark">VW</div>
+          <div><h3>Texnologiya, qulaylik va ishonch — bir joyda</h3>
+          <p>Biz xaridorlarga turli ehtiyoj va budjetga mos mikroto‘lqinli pechlarni ko‘rib chiqish, taqqoslash va tanlashda yordam berishni maqsad qilganmiz. Quyidagi sahifada mahsulot turlari, xarid jarayoni, xavfsiz foydalanish va xizmat tamoyillari haqida batafsil ma’lumot berilgan.</p></div>
+        </div>
+        <div class="about-article">
+          <article class="about-topic"><h3>VoltWave tarixi va maqsadi</h3><p>VoltWave loyihasining asosiy maqsadi xaridorlarga mikroto‘lqinli pech tanlashni sodda, tushunarli va qulay jarayonga aylantirishdir. Biz katalogni shunchaki mahsulotlar ro‘yxati sifatida emas, balki qaror qabul qilishga yordam beradigan ma’lumotlar maydoni sifatida ko‘ramiz. Har bir model nomi, hajmi, quvvati va asosiy funksiyalari bilan tanishtiriladi. Xaridor o‘z ehtiyojiga mos variantlarni taqqoslab, shoshilmasdan tanlov qilishi mumkin. Saytning tuzilishi aynan shu vazifani bajarishga xizmat qiladi.</p>
+<p>Amaliy jihatdan bu yondashuv xaridorning ortiqcha vaqt sarflashini kamaytiradi. Avval ehtiyoj aniqlanadi, keyin mos toifa tanlanadi, so‘ng ikki yoki uchta modelning muhim ko‘rsatkichlari yonma-yon ko‘rib chiqiladi. Shu tartibda qaror qabul qilish reklama taassurotiga emas, real talabga asoslanadi.</p>
+</article>
+<article class="about-topic"><h3>Tanlovni osonlashtirish</h3><p>Mikroto‘lqinli pechlar tashqi ko‘rinishi jihatidan o‘xshash bo‘lishi mumkin, biroq ularning ichki imkoniyatlari farq qiladi. Shu sababli katalogda Solo, Grill, Konveksiya, Inverter va o‘rnatiladigan modellar alohida toifalarga ajratilgan. Filtrlar kerakli turdagi mahsulotlarni tez topishga yordam beradi. Qidiruv maydoniga brend yoki model nomini yozish kifoya. Narx bo‘yicha saralash esa belgilangan budjetga mos takliflarni ko‘rishni yengillashtiradi.</p>
+<p>Modelni tanlashda oilada qanday idishlar ishlatilishi, odatda qanday taomlar isitilishi va qurilmadan kuniga necha marta foydalanilishi haqida o‘ylab ko‘rish foydali. Bu savollar keraksiz funksiyalar uchun ortiqcha mablag‘ sarflamaslikka yordam beradi. Oddiy ehtiyojga sodda model, kengroq vazifalarga esa ko‘p funksiyali model mos kelishi mumkin.</p>
+</article>
+<article class="about-topic"><h3>Mahsulot ma’lumotlari</h3><p>Mahsulot kartasida xarid qaroriga ta’sir qiladigan asosiy ko‘rsatkichlar ko‘rsatiladi. Hajm odatda litrda, quvvat esa vattda ifodalanadi. Qo‘shimcha rejimlar va funksiyalar qisqa tavsif orqali beriladi. Batafsil tugmasi model haqida kengroq ma’lumotni ochadi. Xaridor texnik xususiyatlarni ishlab chiqaruvchi yo‘riqnomasi bilan ham solishtirishi kerak, chunki ayrim komplektatsiyalar va parametrlar bozorga qarab farqlanishi mumkin.</p>
+<p>Texnik ko‘rsatkichlarni tushunish qiyin tuyulsa, ularni kundalik vazifalar bilan bog‘lash kerak. Masalan, kamera hajmi idish sig‘imiga, quvvat esa isitish jarayoniga ta’sir qiladi. Biroq natija mahsulot miqdori, boshlang‘ich harorati va idish turiga ham bog‘liq. Shu sababli ko‘rsatkichlarni alohida emas, birgalikda baholash muhim.</p>
+</article>
+<article class="about-topic"><h3>Solo pechlar</h3><p>Solo turidagi mikroto‘lqinli pechlar kundalik isitish va muzdan tushirish vazifalariga mo‘ljallangan sodda yechimdir. Bunday qurilmalar odatda boshqaruvi tushunarli bo‘lishi, ixcham hajmi va kundalik foydalanishga mosligi bilan ajralib turadi. Ular tayyor taomni isitish, ichimlikni iliqlashtirish yoki muzlatilgan mahsulotni eritish uchun qulay. Xaridor tanlashda kamera hajmi, quvvat darajalari, taymer va ichki qoplama xususiyatlariga e’tibor berishi lozim.</p>
+<p>Har bir xaridor mahsulotning tashqi ko‘rinishi bilan birga tugmalar joylashuvi, eshik ochilish usuli va ichki kamerani tozalash qulayligini ham baholashi mumkin. Kundalik ishlatishda aynan shu kichik tafsilotlar sezilarli qulaylik yaratadi. Do‘konda ko‘rish imkoniyati bo‘lsa, boshqaruv panelini amalda tekshirish foydali.</p>
+</article>
+<article class="about-topic"><h3>Grill funksiyasi</h3><p>Grill funksiyasi taom yuzasini qizartirish va ayrim mahsulotlarga qarsildoqroq tuzilish berish imkonini yaratadi. Bu rejim oddiy isitishdan farq qiladi va tayyorlash jarayonida qo‘shimcha nazorat talab qilishi mumkin. Grill mavjud modelni tanlayotganda qurilmaning umumiy quvvati, grill elementi turi va birgalikdagi rejimlarini tekshirish foydali. Idish tanlashda faqat mikroto‘lqinli pechda ishlatishga ruxsat etilgan idishlardan foydalanish xavfsizlik uchun muhim.</p>
+<p>Buyurtma jarayonida ma’lumotlarning to‘g‘ri kiritilishi ikki tomon uchun ham qulaylik yaratadi. Telefon raqamidagi bitta xato ham tasdiqlash qo‘ng‘irog‘ini qiyinlashtirishi mumkin. Manzilni mo‘ljal bilan yozish kuryerga yordam beradi. Shaxsiy ma’lumotlarni faqat buyurtma uchun zarur bo‘lgan shakllarda taqdim etish kerak.</p>
+</article>
+<article class="about-topic"><h3>Konveksiya imkoniyati</h3><p>Konveksiyali modellar issiq havoni kamera ichida aylantirish orqali pishirish jarayonini qo‘llab-quvvatlaydi. Ayrim qurilmalarda bu funksiya grill bilan birga ishlashi mumkin. Bunday pechlar ko‘proq rejim va moslashuvchanlik izlaydigan foydalanuvchilar uchun qiziqarli. Xarid oldidan kameraning foydali hajmi, harorat diapazoni, aksessuarlar va foydalanish bo‘yicha ko‘rsatmalarni o‘rganish tavsiya etiladi. Har bir modelning imkoniyati ishlab chiqaruvchi belgilagan parametrlar bilan cheklanadi.</p>
+<p>Xizmat sifati faqat tezlik bilan o‘lchanmaydi. Xaridor savoliga to‘liq javob olish, shartlarni oldindan bilish va kutilmagan holatlarda kimga murojaat qilishni tushunishi ham muhim. Shu sababli aloqa kanallari aniq ko‘rsatilishi, javoblar esa tushunarli va xolis bo‘lishi kerak.</p>
+</article>
+<article class="about-topic"><h3>Inverter texnologiyasi</h3><p>Inverter boshqaruvi quvvatni boshqarish usuli bilan bog‘liq bo‘lib, ayrim modellarda isitish jarayonini barqarorroq nazorat qilishga yordam beradi. Bu texnologiyaning foydasi tanlangan dastur, mahsulot turi va qurilma konstruksiyasiga bog‘liq. Inverter modelini tanlashda faqat reklama iboralariga emas, ishlab chiqaruvchi ko‘rsatgan aniq xususiyatlarga qarash kerak. Katalogdagi tavsiflar dastlabki tanlov uchun mo‘ljallangan, batafsil texnik hujjatlar esa yakuniy qarorni mustahkamlaydi.</p>
+<p>Mahsulotni qabul qilish vaqtida qadoq, korpus, eshik, shisha va aksessuarlarni ko‘zdan kechirish tavsiya etiladi. Ko‘rinadigan shikast bo‘lsa, uni darhol qayd etish va yetkazib beruvchi bilan rasmiylashtirish lozim. Keyinchalik kerak bo‘lishi mumkin bo‘lgan chek va kafolat hujjatlarini bir joyda saqlash maqsadga muvofiq.</p>
+</article>
+<article class="about-topic"><h3>O‘rnatiladigan modellar</h3><p>Oshxona mebeliga mos o‘rnatiladigan mikroto‘lqinli pechlar tartibli va yaxlit interyer yaratishga yordam beradi. Biroq bunday qurilma tanlashda tashqi o‘lcham, o‘rnatish joyi, shamollatish talablari va elektr ulanishi alohida ahamiyatga ega. Xarid qilishdan oldin mebel bo‘shlig‘ini aniq o‘lchash, modelning montaj yo‘riqnomasini ko‘rish va zarur bo‘lsa mutaxassis bilan maslahatlashish kerak. Oddiy stol usti modeli bilan o‘rnatiladigan modelni bir xil usulda joylashtirib bo‘lmaydi.</p>
+<p>Saytning qulayligi barcha foydalanuvchilar uchun bir xil ahamiyatga ega. Tugmalar tushunarli nomlanishi, matnlar o‘qilishi oson bo‘lishi va sahifalar telefon ekranida ham tartibli ko‘rinishi kerak. Katta rasmlar mahsulotni tanishga yordam beradi, lekin ularning yuklanishi ham sahifa tezligiga salbiy ta’sir qilmasligi lozim.</p>
+</article>
+<article class="about-topic"><h3>Brendlar xilma-xilligi</h3><p>Katalogda turli ishlab chiqaruvchilarning modellari jamlangan. Brend nomi xaridor uchun yo‘nalish berishi mumkin, ammo tanlov faqat logotipga asoslanmasligi lozim. Kafolat shartlari, servis mavjudligi, ehtiyot qismlar, texnik parametrlar va mahsulotning real ehtiyoji bilan mosligi ham muhim. Bir xil narx oralig‘ida turli brendlarning funksiyalari farq qilishi mumkin. Shuning uchun bir nechta modelni taqqoslash oqilona qaror chiqarishga yordam beradi.</p>
+<p>Sharh yozishda xaridor aynan o‘z tajribasini bayon qilishi, boshqa odamlarning shaxsiy ma’lumotlarini kiritmasligi va mahsulotga aloqador bo‘lmagan haqoratli so‘zlardan foydalanmasligi kerak. Fikrlar moderatsiyadan o‘tkazilishi mumkin. Bunday tartib foydali mulohazalarni ajratib ko‘rsatish va sahifadagi muloqotni hurmat doirasida saqlashga xizmat qiladi.</p>
+</article>
+<article class="about-topic"><h3>Narx va budjet</h3><p>Narx mahsulot tanlashdagi muhim mezonlardan biridir, lekin eng arzon yoki eng qimmat variant har doim ham eng maqbul tanlov bo‘lavermaydi. Xaridor avval o‘ziga kerakli funksiyalarni belgilab olishi, keyin shu talabga javob beradigan modellarni solishtirishi mumkin. Kafolat, yetkazib berish, servis va foydalanish qulayligi umumiy qiymatga ta’sir qiladi. Saytdagi narxlar katalog ma’lumoti sifatida beriladi; buyurtma tasdiqlanishidan oldin yakuniy narx va mavjudlikni sotuvchi bilan aniqlashtirish zarur.</p>
+<p>Narxlar va mavjudlik tez o‘zgarishi mumkin bo‘lgan ma’lumotlardir. Shu sababli katalogdagi qiymatni buyurtma tasdiqlanishidan oldin qayta tekshirish zarur. Aksiya yoki chegirma bo‘lsa, uning amal qilish muddati va shartlarini aniqlashtirish kerak. Xaridor uchun eng muhimi — yakuniy to‘lov miqdori va unga nimalar kirishini bilishdir.</p>
+</article>
+<article class="about-topic"><h3>Buyurtma jarayoni</h3><p>VoltWave saytidagi savatcha tanlangan mahsulotlarni bir joyda ko‘rish va miqdorini o‘zgartirish imkonini beradi. Xaridor kerakli modelni savatchaga qo‘shadi, umumiy summani tekshiradi va buyurtma formasida aloqa ma’lumotlarini kiritadi. Ism, telefon va yetkazib berish manzili to‘g‘ri yozilishi buyurtmani qayta bog‘lanib tasdiqlash uchun muhim. Buyurtma yuborilgach, sotuvchi mahsulot mavjudligi va yetkazish tafsilotlarini aniqlashtirishi kerak.</p>
+<p>Turli rejimlardan foydalanishdan oldin qurilma qo‘llanmasini o‘qish kerak. Har bir ishlab chiqaruvchi dasturlarni turlicha nomlashi va tavsiya etilgan vaqtlarni boshqacha belgilashi mumkin. Birinchi foydalanishda oddiy vazifadan boshlash, jarayonni kuzatish va natijaga qarab sozlamalarni moslashtirish ehtiyotkor yondashuv hisoblanadi.</p>
+</article>
+<article class="about-topic"><h3>Yetkazib berish</h3><p>Yetkazib berish shartlari hudud, buyurtma hajmi va logistika imkoniyatlariga qarab farq qilishi mumkin. Xaridor buyurtma berishdan oldin manzilni to‘liq kiritishi, telefon raqamini tekshirishi va qabul qilish uchun qulay vaqtni kelishib olishi lozim. Katta maishiy texnika tashishda qadoqning butunligi va mahsulotning tashqi holatini qabul qilish paytida ko‘zdan kechirish foydali. Aniq muddat va to‘lov shartlari buyurtma tasdiqlanganda kelishiladi.</p>
+<p>Qurilmaning xizmat muddatini uzaytirishda to‘g‘ri joylashtirish ham muhim. Pechni namlik, kuchli issiqlik manbai va bevosita quyosh ta’siridan himoyalash, shamollatish teshiklarini berkitmaslik kerak. Elektr tarmog‘i talablari bajarilishi va uzaytirgichdan foydalanish bo‘yicha ishlab chiqaruvchi ko‘rsatmasiga amal qilinishi lozim.</p>
+</article>
+<article class="about-topic"><h3>Kafolat va servis</h3><p>Kafolat xaridorning mahsulotdan foydalanish davridagi muhim himoya mexanizmlaridan biridir. Kafolat muddati, qamrab olinadigan nosozliklar va murojaat tartibi ishlab chiqaruvchi hamda sotuvchi shartlariga bog‘liq. Xaridor chek, kafolat taloni va foydalanish hujjatlarini saqlashi kerak. Qurilmani noto‘g‘ri ulash, ruxsatsiz ta’mirlash yoki yo‘riqnomaga zid ishlatish kafolat shartlariga ta’sir qilishi mumkin. Xarid vaqtida aynan tanlangan model bo‘yicha shartlarni yozma ravishda aniqlashtirish tavsiya etiladi.</p>
+<p>Xaridorlar uchun ochiq va aniq qoidalar ishonchni mustahkamlaydi. Yetkazish, to‘lov, kafolat va qaytarish masalalari buyurtma vaqtida tushuntirilsa, keyingi tushunmovchiliklar kamayadi. Agar ayrim shartlar hududga yoki mahsulot turiga qarab o‘zgarsa, bu farq oldindan aytilishi kerak. Kutilmalarni to‘g‘ri belgilash yaxshi xizmatning bir qismidir.</p>
+</article>
+<article class="about-topic"><h3>Xavfsiz foydalanish</h3><p>Mikroto‘lqinli pechdan foydalanishda ishlab chiqaruvchi yo‘riqnomasiga rioya qilish birinchi o‘rinda turadi. Metall buyumlar, mos bo‘lmagan idishlar yoki yopiq idishlardan noto‘g‘ri foydalanish xavf tug‘dirishi mumkin. Qurilma atrofida havo aylanishi uchun yetarli joy qoldirish, eshik zichlagichlarini toza saqlash va elektr simini shikastlanishdan himoya qilish kerak. Bolalar qurilmani kattalar nazorati ostida ishlatishi maqsadga muvofiq. Nosozlik sezilsa, qurilmani o‘chirib, servisga murojaat qilish lozim.</p>
+<p>VoltWave katalogidagi rasmlar mahsulotni vizual tanishga yordam beradi. Xaridor rasmga qarab eshik dizayni, boshqaruv paneli va korpus rangini taxminan baholashi mumkin. Biroq ekran sozlamalari sabab ranglar biroz farqlanishi mumkin. Muhim bo‘lgan tashqi o‘lcham yoki komplektatsiya kabi masalalar tavsif va sotuvchi tasdig‘i bilan tekshiriladi.</p>
+</article>
+<article class="about-topic"><h3>Tozalash va parvarish</h3><p>Muntazam tozalash qurilmaning tashqi ko‘rinishi va gigiyenasini saqlashga yordam beradi. Ichki kamerani tozalashdan oldin pech elektr tarmog‘idan uzilgan va sovigan bo‘lishi kerak. Yumshoq mato va ishlab chiqaruvchi tavsiya qilgan vositalardan foydalanish, abraziv kukunlar hamda qattiq metall gubkalardan qochish lozim. Aylanma likopcha va tayanch halqasi alohida yuvilishi mumkin, ammo ularni qayta joylashtirishdan oldin quritish zarur. Tozalash usuli model yo‘riqnomasiga mos bo‘lishi kerak.</p>
+<p>Har bir uyda texnika uchun ajratilgan joy turlicha. Stol ustiga qo‘yiladigan model uchun tekis va mustahkam sirt, eshik ochilishi uchun esa yetarli bo‘shliq zarur. O‘rnatiladigan modelda mebel va shamollatish talablari alohida tekshiriladi. Joyni oldindan o‘lchash keyinchalik ko‘chirish yoki almashtirish zaruratini kamaytiradi.</p>
+</article>
+<article class="about-topic"><h3>Energiya va samaradorlik</h3><p>Elektr sarfi qurilmaning quvvati, ishlash vaqti, tanlangan rejim va foydalanish odatlariga bog‘liq. Kerakli hajmni tanlash ortiqcha energiya sarfini kamaytirishga yordam berishi mumkin. Taomni mos idishda isitish, eshikni uzoq ochiq qoldirmaslik va qurilmani ishlab chiqaruvchi ko‘rsatmalariga muvofiq ishlatish foydali odatlardir. Har qanday tejash ko‘rsatkichi aniq sharoitga bog‘liq bo‘lgani sababli, universal foiz va’dalariga ehtiyotkorlik bilan qarash kerak.</p>
+<p>Xarid qilishda shoshilmaslik ko‘pincha eng yaxshi tejamkorlikdir. Bir nechta modelning asosiy parametrlarini yozib olib solishtirish, savollarni sotuvchiga berish va yakuniy shartlarni tekshirish foydali. Faqat chegirma belgisi yoki mashhur brend nomiga qarab qaror qilish o‘rniga, qurilma kundalik hayotda qanday vazifani bajarishini baholash kerak.</p>
+</article>
+<article class="about-topic"><h3>Oshxona dizayni</h3><p>Mikroto‘lqinli pech oshxonaning umumiy ko‘rinishiga ham ta’sir qiladi. Rang, eshik materiali, boshqaruv paneli va o‘lcham boshqa texnika hamda mebel bilan uyg‘un bo‘lishi mumkin. Qora, oq yoki zanglamas po‘lat ko‘rinishidagi korpuslar turli interyerlarga mos keladi. Lekin tashqi dizayn funksionallik va xavfsiz o‘rnatish talablaridan ustun bo‘lmasligi kerak. Ayniqsa o‘rnatiladigan modellar uchun o‘lcham va shamollatish masalasi birinchi navbatda tekshiriladi.</p>
+<p>Biz fikr-mulohazalarni xizmatni yaxshilash imkoniyati sifatida ko‘ramiz. Takliflarda qaysi sahifa tushunarsiz bo‘lgani, qaysi ma’lumot yetishmagani yoki qaysi jarayonni soddalashtirish mumkinligi ko‘rsatilsa, ularni amaliyotga tatbiq etish osonlashadi. Foydalanuvchi tajribasi muntazam tahlil qilinishi kerak bo‘lgan jarayondir.</p>
+</article>
+<article class="about-topic"><h3>Oilaviy ehtiyojlar</h3><p>Har bir xonadonning foydalanish odati boshqacha. Kichik oila uchun ixcham model yetarli bo‘lishi mumkin, ko‘p kishilik xonadonda esa kattaroq kamera qulaylik yaratadi. Tez-tez muzdan tushirish, isitish yoki pishirish funksiyalaridan foydalanadigan xaridorlar tegishli rejimlarni solishtirishi lozim. Kichik oshxona uchun joyni tejaydigan yechim muhim bo‘lishi mumkin. Tanlovda barcha oila a’zolarining odatlari va qurilma joylashadigan hudud hisobga olinadi.</p>
+<p>Raqamli buyurtma qulay bo‘lsa-da, xaridor istalgan bosqichda savol berish huquqiga ega. Buyurtmani yakunlashdan oldin mahsulot nomi, soni, narxi va yetkazish manzilini tekshirish tavsiya etiladi. Agar xato aniqlansa, buyurtma yuborilishidan oldin uni tuzatish osonroq bo‘ladi. Tasdiqdan keyin o‘zgarish kerak bo‘lsa, sotuvchiga darhol xabar berish lozim.</p>
+</article>
+<article class="about-topic"><h3>Maslahat va muloqot</h3><p>Xaridor savol tug‘ilganda sotuvchi bilan bog‘lanib, modelning mavjudligi, komplektatsiyasi va kafolat shartlarini aniqlashtirishi mumkin. Savolni aniq berish uchun model nomi yoki mahsulot havolasini ko‘rsatish foydali. Mutaxassis bilan muloqot xaridorning ehtiyojini tushunish va mos variantni topishga yordam beradi. Bizning yondashuvimizda tushunarli javob, xushmuomala munosabat va ortiqcha va’dalarsiz ma’lumot berish muhim tamoyil hisoblanadi.</p>
+<p>Turli foydalanuvchilar turli tilni afzal ko‘rishi mumkin. Shu sababli interfeysda til tanlash imkoniyati mavjud. Til almashtirilganda asosiy navigatsiya, tugmalar va mahsulot tavsiflari mos ravishda yangilanadi. Texnik atamalar esa ishlab chiqaruvchi model nomi bilan birga berilishi mumkin, chunki ayrim nomlar tarjima qilinganda tanib olish qiyinlashadi.</p>
+</article>
+<article class="about-topic"><h3>Raqamli qulaylik</h3><p>Sayt turli qurilmalarda foydalanish uchun moslashtirilgan. Kompyuterda keng katalogni ko‘rish, telefonda esa mahsulotlarni tez qidirish va savatchani boshqarish mumkin. Navigatsiya bo‘limlari foydalanuvchini kerakli sahifaga olib boradi. Qorong‘i va yorug‘ mavzu ko‘rish sharoitiga mos interfeysni tanlashga yordam beradi. Til tanlash imkoniyati esa turli foydalanuvchilarga o‘zlari uchun qulay tilda ma’lumot olish imkonini beradi.</p>
+<p>Kelajakdagi yangilanishlarda xaridorlar eng ko‘p so‘raydigan savollarni alohida ko‘rsatish, mahsulotlarni taqqoslash va buyurtma holatini tushunarli qilish kabi imkoniyatlar muhim bo‘lishi mumkin. Har qanday yangi funksiya avval sinovdan o‘tkazilib, telefon va kompyuterda to‘g‘ri ishlashi tekshirilishi lozim. Soddalik va barqarorlik asosiy mezon bo‘lib qoladi.</p>
+</article>
+<article class="about-topic"><h3>Ma’lumotlarning aniqligi</h3><p>Mahsulot haqidagi ma’lumotlar xaridorga dastlabki tasavvur beradi, biroq texnik tafsilotlar ishlab chiqaruvchi hujjatlariga qarab tekshirilishi kerak. Model nomi, hajm, quvvat va funksiyalarni buyurtma oldidan yana bir bor tasdiqlash foydali. Mahsulot rasmlari modelni tanib olishga yordam beradi, ammo rang va tashqi ko‘rinish ekranga qarab biroz farq qilishi mumkin. Biz aniq va tushunarli taqdimot xaridor ishonchining muhim qismi deb hisoblaymiz.</p>
+</article>
+<article class="about-topic"><h3>Qaytarish va murojaatlar</h3><p>Mahsulotni qaytarish yoki almashtirish masalasi amaldagi qonunchilik, mahsulot turi va sotuvchi shartlariga muvofiq ko‘rib chiqiladi. Xaridor mahsulotni qabul qilganda uning holati, komplektatsiyasi va hujjatlarini tekshirishi kerak. Muammo aniqlansa, imkon qadar tezroq sotuvchiga murojaat qilib, buyurtma ma’lumotlari va dalillarni taqdim etish lozim. Qaytarish shartlari har bir holat bo‘yicha alohida aniqlashtiriladi; sayt matni qonuniy shartlarning o‘rnini bosmaydi.</p>
+</article>
+<article class="about-topic"><h3>Fikr-mulohazalarning ahamiyati</h3><p>Xaridorlarning fikrlari xizmatni yaxshilash uchun muhim manba hisoblanadi. Sharhlar mahsulotdan foydalanish tajribasi, yetkazib berish jarayoni, maslahat sifati va sayt qulayligi haqida ma’lumot berishi mumkin. Fikr bildirishda shaxsiy ma’lumotlarni oshkor qilmaslik, aniq va hurmat bilan yozish tavsiya etiladi. Saytdagi namuna sharhlar haqiqiy xaridorlar tasdig‘i sifatida ko‘rsatilmasligi kerak. Haqiqiy sharhlar faqat real buyurtma va mijoz roziligi bilan e’lon qilinadi.</p>
+</article>
+<article class="about-topic"><h3>Kelajakdagi rivojlanish</h3><p>VoltWave platformasini rivojlantirishda katalogni yangilash, qidiruvni qulaylashtirish va mobil tajribani yaxshilash ustuvor yo‘nalishlar bo‘lib qoladi. Xaridorlardan kelgan takliflar interfeys va xizmat jarayonlarini takomillashtirishga yordam beradi. Yangi mahsulotlar qo‘shilganda ularning nomi, rasmi va tavsifi bir-biriga mos bo‘lishi kerak. Texnik yangilanishlar saytning tezligi, xavfsizligi va foydalanish qulayligini oshirishga qaratiladi.</p>
+</article>
+<article class="about-topic"><h3>Bizning tamoyillarimiz</h3><p>Biz uchun ishonchli savdo jarayoni aniq ma’lumot, hurmatli muloqot va kelishilgan shartlarga amal qilishdan boshlanadi. Xaridorning vaqti va savollariga e’tibor berish, mahsulotning imkoniyatlarini oshirib ko‘rsatmaslik va buyurtma tafsilotlarini oldindan kelishish muhimdir. Har bir murojaatga mas’uliyat bilan yondashish uzoq muddatli munosabatlar uchun asos yaratadi. VoltWave nomi ostidagi raqamli tajriba aynan shu qadriyatlarga tayangan holda tashkil etiladi.</p>
+</article>
+<article class="about-topic"><h3>Xarid oldidan tekshiruv</h3><p>Buyurtma berishdan avval xaridor oshxona uchun kerakli o‘lchamni, elektr tarmog‘i talablarini va mahsulotning joylashuvini tekshirishi maqsadga muvofiq. So‘ng kamera hajmi, quvvat, boshqaruv turi va kerakli rejimlar solishtiriladi. Yetkazib berish manzili va aloqa raqami xatosiz kiritiladi. Agar modelning muayyan funksiyasi muhim bo‘lsa, sotuvchidan aynan shu model bo‘yicha tasdiq olish kerak. Bu oddiy qadamlar noto‘g‘ri tanlov ehtimolini kamaytiradi.</p>
+</article>
+<article class="about-topic"><h3>Sotuvdan keyingi aloqa</h3><p>Mahsulot yetkazilgandan keyin ham savollar tug‘ilishi mumkin. Foydalanish yo‘riqnomasi, dasturlar, tozalash yoki kafolat bo‘yicha murojaat qilish xaridor uchun tabiiy holatdir. Murojaat qilganda modelning to‘liq nomi va xarid hujjatlarini tayyorlash javob topishni tezlashtiradi. Sotuvdan keyingi muloqot xaridor tajribasining ajralmas qismi bo‘lib, xizmat sifati faqat buyurtma qabul qilingan payt bilan cheklanmasligi kerak.</p>
+</article>
+<article class="about-topic"><h3>Yakuniy so‘z</h3><p>VoltWave mikroto‘lqinli pech tanlash, taqqoslash va buyurtma berish jarayonini bir joyda jamlashga intiladi. Katalog, qidiruv, toifalar, savatcha va aloqa vositalari xaridorga qulay yo‘l yaratish uchun xizmat qiladi. Eng yaxshi tanlov — bu xaridorning kundalik ehtiyojiga, oshxona sharoitiga va budjetiga mos keladigan modeldir. Mahsulotni puxta o‘rganish, shartlarni aniqlashtirish va yo‘riqnomaga amal qilish uzoq muddatli foydalanishga yordam beradi.</p>
+</article>
+<article class="about-topic"><h3>Tanlashda qulaylik</h3><p>Yaxshi tanlovning yana bir belgisi — qurilmani ishlatadigan insonlar uchun boshqaruvning qulayligidir. Mexanik aylantirgichlar sodda va tez tushunilishi mumkin, sensorli panel esa qo‘shimcha dasturlarni tanlash imkonini beradi. Qaysi usul qulayligi foydalanuvchining odati va ko‘rish imkoniyatiga bog‘liq. Tugmalar yozuvi aniq, ekran esa yetarlicha ravshan bo‘lishi kerak.</p></article>
+<article class="about-topic"><h3>Elektr xavfsizligi</h3><p>Mahsulotni boshqa texnika bilan birga ishlatish rejalashtirilsa, oshxonadagi elektr yuklamasini ham hisobga olish kerak. Bir nechta quvvatli qurilmani bitta rozetkaga ulash tavsiya etilmaydi. Elektr montaji bo‘yicha shubha bo‘lsa, malakali elektrikdan maslahat olish xavfsizroq. Qurilma pasportida ko‘rsatilgan kuchlanish va ulanish talablariga amal qilish zarur.</p></article>
+<article class="about-topic"><h3>Oilada xavfsiz foydalanish</h3><p>Bolalar bor xonadonlarda boshqaruv qulfi kabi funksiyalar foydali bo‘lishi mumkin. Biroq bunday funksiya kattalar nazoratining o‘rnini bosmaydi. Issiq idish va taomni olishda kuyish xavfi mavjud, shuning uchun qo‘lqop yoki mos ushlagichdan foydalanish kerak. Pech ishlayotgan paytda uning eshigi va korpusiga ehtiyotkor munosabatda bo‘lish lozim.</p></article>
+<article class="about-topic"><h3>Foydali sharh yozish</h3><p>Xaridorning fikri boshqa foydalanuvchiga ham yordam beradi, agar u aniq tafsilotlarga tayansa. Masalan, qaysi rejimdan foydalanilgani, idish hajmi yoki boshqaruvning qanchalik tushunarli ekani haqida yozish umumiy maqtovdan ko‘ra foydaliroq. Salbiy tajriba bo‘lsa ham, uni xolis bayon qilish muammoni aniqlash va xizmatni yaxshilashga yordam beradi.</p></article>
+<article class="about-topic"><h3>Katalogni yangilash</h3><p>Mahsulot tavsiflarini doimiy yangilab borish zarur, chunki ishlab chiqaruvchilar model nomi yoki komplektatsiyasini bozorga qarab o‘zgartirishi mumkin. Katalogdagi ma’lumot bilan qadoqdagi yorliq o‘rtasida farq sezilsa, buyurtmani tasdiqlashdan oldin sotuvchidan izoh so‘rash kerak. Aniqlik xaridorning to‘g‘ri qaror qabul qilishiga xizmat qiladi.</p></article>
+<article class="about-topic"><h3>Savatchani boshqarish</h3><p>VoltWave saytidagi savatcha xarid rejasini ko‘rish va bir nechta mahsulotni tanlashni osonlashtiradi. Xaridor buyurtma berishdan oldin miqdorni kamaytirishi yoki oshirishi, keraksiz mahsulotni olib tashlashi mumkin. Umumiy summa tanlangan miqdorga qarab yangilanadi. Yakuniy tasdiqdan oldin barcha satrlarni qayta ko‘rib chiqish yaxshi odatdir.</p></article>
+<article class="about-topic"><h3>Tushunarli maslahat</h3><p>Biz xaridor bilan muloqotda sodda til ishlatishga intilamiz. Texnik atama zarur bo‘lsa, uning kundalik foydalanishdagi ma’nosini ham tushuntirish kerak. Masalan, hajm, quvvat va rejimlar bir-biridan farq qiladigan ko‘rsatkichlardir. Savolga tushunarli javob berish xaridorga mustaqil qaror qabul qilish imkonini beradi.</p></article>
+<article class="about-topic"><h3>Sayt bilan ishlash</h3><p>Saytdan foydalanishda muammo yuz bersa, sahifani yangilash, internet aloqasini tekshirish yoki boshqa brauzerda ochish kabi oddiy qadamlar yordam berishi mumkin. Buyurtma yuborilgan-yuborilmaganiga ishonch bo‘lmasa, takroriy buyurtma bermasdan avval sotuvchi bilan bog‘lanish lozim. Bu takroriy yozuvlar va chalkashliklarning oldini oladi.</p></article>
+<article class="about-topic"><h3>Ochiq kelishuv</h3><p>Xizmatning ishonchliligi va’da berishdan ko‘ra, va’dani bajarish bilan namoyon bo‘ladi. Buyurtma qabul qilinganda aytilgan muddat, narx va mahsulot holati bo‘yicha kelishuvga amal qilish muhim. Agar kutilmagan o‘zgarish yuz bersa, xaridorga imkon qadar erta xabar berish kerak. Ochiq muloqot muammoni birgalikda hal qilishga yordam beradi.</p></article>
+<article class="about-topic"><h3>Shaxsiy ehtiyojlar</h3><p>VoltWave jamoasi uchun har bir xaridorning ehtiyoji alohida ahamiyatga ega. Bir kishi uchun ixchamlik muhim bo‘lsa, boshqasi uchun grill yoki konveksiya rejimi ustuvor bo‘lishi mumkin. Shuning uchun yagona modelni hamma uchun eng yaxshi deb ko‘rsatish to‘g‘ri emas. Maqsad — xaridorning sharoitiga mos variantni topishga ko‘maklashish.</p></article>
+<article class="about-topic"><h3>Uzoq muddatli parvarish</h3><p>Mahsulotdan uzoq muddat foydalanish uchun yo‘riqnomada ko‘rsatilgan parvarish jadvaliga rioya qilish foydali. Shamollatish teshiklarini changdan tozalash, ichki kamerada oziq-ovqat qoldiqlarini qoldirmaslik va eshikning to‘g‘ri yopilishini kuzatish oddiy, ammo muhim odatlardir. Ta’mirlash talab qiladigan holatlarda qurilmani o‘zboshimchalik bilan ochmaslik kerak.</p></article>
+<article class="about-topic"><h3>Yakuniy maqsad</h3><p>Yakunida shuni ta’kidlash kerakki, yaxshi internet-do‘kon mahsulotni ko‘rsatish bilangina cheklanmaydi. U xaridorni ma’lumot bilan ta’minlaydi, savollariga javob topishga yordam beradi va buyurtma jarayonini tushunarli qiladi. VoltWave loyihasining barcha bo‘limlari shu maqsadga xizmat qilishi ko‘zda tutilgan. Xaridor uchun qulay tajriba doimiy e’tibor va takomillashtirishni talab qiladi.</p></article>
+          <article class="about-topic"><h3>Foydalanuvchi takliflari</h3><p>Shu bilan birga, saytni yanada yaxshilash bo‘yicha takliflar doimo qadrlanadi. Xaridor qaysi mahsulotni izlayotgani, qaysi ma’lumotni topishda qiynalgani yoki qaysi xizmat unga ko‘proq yordam berganini yozishi mumkin. Bunday mulohazalar kelajakdagi yangilanishlar uchun amaliy yo‘nalish beradi va platformani foydalanuvchi ehtiyojiga yaqinlashtiradi.</p></article>
+        </div>
+        <p class="about-note">Eslatma: mahsulot mavjudligi, narxi, kafolat muddati va yetkazib berish shartlari buyurtma tasdiqlanishidan oldin sotuvchi bilan aniqlashtiriladi.</p>
+      </div>
+    </section>
+
+    <!-- Customer reviews -->
+    <section id="reviews" class="section reviews-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">MIJOZLAR TAJRIBASI</span>
+            <h2>Xaridorlar fikri</h2>
+            <p>Sayt va xizmat haqidagi fikrlaringizni biz bilan bo‘lishing.</p>
+          </div>
+        </div>
+        <div class="review-disclaimer">Quyidagi uchta matn dizaynni ko‘rsatish uchun namunaviy sharhlardir. Ular real xaridorlardan olingan tasdiqlangan fikrlar emas.</div>
+        <div class="reviews-grid" id="reviewsGrid">
+          <article class="review-card sample-review"><div class="review-stars" aria-label="5 yulduz">★★★★★</div><p>“Katalogdagi toifalar orqali kerakli turdagi pechni tez topish mumkin. Mahsulot tavsiflari tanlovni solishtirishga yordam beradi.”</p><div class="review-person"><span class="review-avatar">M</span><div><strong>Namunaviy xaridor</strong><small>Sayt qulayligi haqida</small></div></div></article>
+          <article class="review-card sample-review"><div class="review-stars" aria-label="5 yulduz">★★★★★</div><p>“Savatcha va qidiruv bo‘limlari sodda ishlangan. Telefon orqali ham mahsulotlarni ko‘rish qulay.”</p><div class="review-person"><span class="review-avatar">A</span><div><strong>Namunaviy xaridor</strong><small>Mobil foydalanish haqida</small></div></div></article>
+          <article class="review-card sample-review"><div class="review-stars" aria-label="5 yulduz">★★★★★</div><p>“Model tanlashdan oldin quvvat va hajmni taqqoslash foydali. Xarid oldidan kafolat shartlarini aniqlashtirishni tavsiya qilaman.”</p><div class="review-person"><span class="review-avatar">S</span><div><strong>Namunaviy xaridor</strong><small>Mahsulot tanlash haqida</small></div></div></article>
+        </div>
+        <div class="review-form-card">
+          <div><h3>Fikringizni qoldiring</h3><p>Ismingiz va qisqa fikringizni yozing. Yuborilgan fikr ushbu brauzerda saqlanadi.</p></div>
+          <form id="reviewForm" class="review-form">
+            <div class="form-group"><label for="reviewName">Ismingiz</label><input id="reviewName" type="text" maxlength="50" required placeholder="Ismingizni kiriting"></div>
+            <div class="form-group"><label for="reviewRating">Bahoyingiz</label><select id="reviewRating" required><option value="5">5 — A’lo</option><option value="4">4 — Yaxshi</option><option value="3">3 — O‘rtacha</option><option value="2">2 — Qoniqarsiz</option><option value="1">1 — Yomon</option></select></div>
+            <div class="form-group"><label for="reviewText">Fikringiz</label><textarea id="reviewText" rows="4" maxlength="600" required placeholder="Tajriba va takliflaringizni yozing..."></textarea></div>
+            <button class="btn-primary" type="submit">Fikrni yuborish</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advantages -->
+    <section id="advantages" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="adv_title">Nega aynan VoltWave?</h2>
+            <p data-i18n="adv_subtitle">Har bir mijoz uchun sifat, qulaylik va ishonchli xizmat</p>
+          </div>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+            </div>
+            <h3 data-i18n="adv_1_t">Smart Inverter texnologiyasi</h3>
+            <p data-i18n="adv_1_d">Taomni bir tekis isitadi va elektr energiyasini 30% gacha tejaydi.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <h3 data-i18n="adv_2_t">24 oylik rasmiy kafolat</h3>
+            <p data-i18n="adv_2_d">Barcha original Samsung, LG, Bosch, Panasonic va Artel modellari kafolatlangan.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+            </div>
+            <h3 data-i18n="adv_3_t">Tezkor yetkazib berish</h3>
+            <p data-i18n="adv_3_d">Buyurtmangiz Telegram orqali darhol qabul qilinib, eshigingizgacha yetkaziladi.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+            </div>
+            <h3 data-i18n="adv_4_t">Qulay to'lov va maslahat</h3>
+            <p data-i18n="adv_4_d">Naqd, karta va bo'lib to'lash imkoniyati, mutaxassislar yordami.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <h2 data-i18n="contact_title">Aloqa va Showroom</h2>
+            <p data-i18n="contact_subtitle">Savollaringiz bormi? Biz bilan bog'laning yoki to'g'ridan-to'g'ri savatcha orqali buyurtma bering.</p>
+            <div class="contact-info-list">
+              <div class="contact-info-item">
+                <span class="contact-badge">📍</span>
+                <span data-i18n="contact_addr">Toshkent va Samarqand sh., Markaziy Texnika Markazi</span>
+              </div>
+              <div class="contact-info-item">
+                <span class="contact-badge">📞</span>
+                <span>+998 (90) 123-45-67</span>
+              </div>
+              <div class="contact-info-item">
+                <span class="contact-badge">✈️</span>
+                <span>@VoltWaveSupport</span>
+              </div>
+              <div class="contact-info-item">
+                <span class="contact-badge">⏰</span>
+                <span data-i18n="contact_hours">Har kuni: 09:00 – 21:00</span>
+              </div>
+            </div>
+          </div>
+
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="contactName" data-i18n="form_name">Ismingiz</label>
+              <input id="contactName" type="text" required placeholder="Azizbek" />
+            </div>
+            <div class="form-group">
+              <label for="contactPhone" data-i18n="form_phone">Telefon raqamingiz</label>
+              <input id="contactPhone" type="tel" required placeholder="+998 90 123 45 67" />
+            </div>
+            <div class="form-group">
+              <label for="contactMsg" data-i18n="form_message">Xabar</label>
+              <textarea id="contactMsg" rows="3" required placeholder="Qaysi model haqida ma'lumot kerak?"></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;" data-i18n="form_send">Xabar yuborish</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 VoltWave. <span data-i18n="footer_rights">Barcha huquqlar himoyalangan.</span></p>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button id="detailClose" class="modal-close" type="button" aria-label="Close">✕</button>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:440px;">
+      <button id="authClose" class="modal-close" type="button" aria-label="Close">✕</button>
+      <div class="auth-tabs">
+        <button id="tabLogin" class="auth-tab active" type="button" data-i18n="auth_login">Kirish</button>
+        <button id="tabRegister" class="auth-tab" type="button" data-i18n="auth_register">Ro'yxatdan o'tish</button>
+      </div>
+      <form id="authForm">
+        <div id="authNameGroup" class="form-group" style="display:none;">
+          <label for="authName" data-i18n="form_name">Ismingiz</label>
+          <input id="authName" type="text" placeholder="Sardorbek" />
+        </div>
+        <div class="form-group">
+          <label for="authContact" data-i18n="auth_contact_label">Telefon yoki Email</label>
+          <input id="authContact" type="text" required placeholder="+998 90 123 45 67" />
+        </div>
+        <div class="form-group">
+          <label for="authPass" data-i18n="auth_password">Parol</label>
+          <input id="authPass" type="password" required placeholder="••••••••" />
+        </div>
+        <button id="authSubmitBtn" type="submit" class="btn-primary" style="width:100%;" data-i18n="auth_login">Kirish</button>
+      </form>
+      <div id="authProfileBox" style="display:none; text-align:center; padding-top:8px;">
+        <h3 id="profileName" style="margin-bottom:6px;"></h3>
+        <p id="profileContact" style="color:var(--text-secondary); margin-bottom:18px; font-size:0.9rem;"></p>
+        <button id="logoutBtn" class="btn-remove" type="button" style="padding:10px 18px; font-size:0.9rem;" data-i18n="auth_logout">Chiqish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawerBackdrop" class="drawer-backdrop">
+    <aside class="cart-drawer" aria-label="Cart">
+      <div class="drawer-header">
+        <h3 data-i18n="cart_title">Savatcha</h3>
+        <button id="cartCloseBtn" class="modal-close" style="position:static;" type="button">✕</button>
+      </div>
+      <div id="cartItemsContainer" class="drawer-body"></div>
+      <div class="drawer-footer">
+        <div class="total-row">
+          <span data-i18n="cart_total">Jami summa:</span>
+          <span id="cartTotalPrice">0 so'm</span>
+        </div>
+        <form id="checkoutForm">
+          <div class="form-group" style="margin-bottom:10px;">
+            <input id="orderName" type="text" required placeholder="Ismingiz" data-i18n-placeholder="form_name" />
+          </div>
+          <div class="form-group" style="margin-bottom:10px;">
+            <input id="orderPhone" type="tel" required placeholder="+998 90 123 45 67" />
+          </div>
+          <div class="form-group" style="margin-bottom:12px;">
+            <input id="orderAddress" type="text" required placeholder="Yetkazib berish manzili" data-i18n-placeholder="form_address" />
+          </div>
+          <button id="checkoutSubmitBtn" type="submit" class="btn-primary" style="width:100%;" data-i18n="cart_checkout">Buyurtma berish</button>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
